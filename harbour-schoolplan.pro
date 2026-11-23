@@ -5,8 +5,10 @@ CONFIG += sailfishapp_i18n
 
 QT += network
 
-# Keep in sync with Version: in rpm/harbour-schoolplan.spec (and .sfdk/spec)
-SCHOOLPLAN_VERSION = 0.2
+# The version lives only in the spec (Version:). qmake runs in the build
+# engine, so it can read the spec from the source tree.
+SCHOOLPLAN_VERSION = $$system("grep -m1 '^Version:' $$_PRO_FILE_PWD_/rpm/harbour-schoolplan.spec | tr -s ' ' | cut -d' ' -f2 | tr -cd '[:alnum:].'")
+isEmpty(SCHOOLPLAN_VERSION): error("Could not read Version: from rpm/harbour-schoolplan.spec")
 DEFINES += APP_VERSION=\\\"$$SCHOOLPLAN_VERSION\\\"
 
 # REQUIRED: mapplauncherd finds main() via dlsym

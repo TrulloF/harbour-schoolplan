@@ -119,5 +119,4 @@ to keep the real sandbox. qmake builds in the source tree, so delete
 aarch64 targets.
 
 Keep only one architecture in `RPMS/` before `sfdk deploy` (it installs every RPM it finds,
-and the wrong architecture makes the whole deploy fail). Raise `Release:` (or `Version:`, together with
-`SCHOOLPLAN_VERSION` in the `.pro`) in both spec files for every package you hand out, so that it installs as an upgrade.
+and the wrong architecture makes the whole deploy fail). Raise `Release:` (or `Version:`) in the spec for every package you hand out, so that it installs as an upgrade.
