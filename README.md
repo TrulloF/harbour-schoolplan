@@ -64,6 +64,45 @@ Not (yet) ported from BetterUntis: notifications, auto-mute, widgets, other
 people's timetables (teachers, rooms, classes), several accounts, editing
 data (absences, lesson topics).
 
+## Release notes
+
+Newest first. The version is set once, in `Version:` of
+`rpm/harbour-schoolplan.spec`; `Release:` is raised for every package that is
+handed out so that it installs as an upgrade.
+
+### 0.2
+
+* **Fixed:** question marks instead of subject, teacher and room names, and
+  lesson colours that did not match the school. Some schools do not send these
+  names in the sign-in data; they come with the timetable response. The app
+  now merges that master data into its stored data on every load.
+* **Changed:** the colours the school's server sends are now the default
+  (still switchable per lesson state in Settings). Text colour is chosen for
+  readability when the server's text colour does not contrast with the
+  background.
+* **Added:** swipe left/right to go to the next/previous week or day.
+* **Added:** tap a day header to see only that day, and a Day view / Week view
+  entry in the pull-down menu. The "Days shown" setting still applies.
+* **Added:** the About page shows the installed version.
+* **Changed:** the project is licensed GPL-3.0-or-later; the README, About
+  page and spec credit BetterUntis and harbour-webuntis (see above).
+* Unknown teachers and rooms are shown empty instead of `?`.
+
+### 0.1
+
+First version.
+
+* Sign in with user name and password, without a QR code (the QR secret still
+  works as a fallback); school search or pasted WebUntis address; demo mode.
+* Timetable for a week or 1-4 days with offline cache, joined double lessons,
+  parallel lessons side by side, substitutions, cancelled and exam lessons and
+  a current-time marker.
+* Colours per lesson state with opacity, school colours, past/future day
+  backgrounds, marker colour; layout and font settings.
+* Homework, exams, absences and messages of the day (homework and absences
+  could not be checked against a real school yet).
+* Cover showing the next lesson; English and German.
+
 ## Build
 
 Needs the Sailfish SDK (`sfdk`), target `SailfishOS-5.0.0.62-aarch64`:
