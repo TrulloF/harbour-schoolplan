@@ -1,0 +1,28 @@
+#ifdef QT_QML_DEBUG
+#include <QtQuick>
+#endif
+
+#include <sailfishapp.h>
+#include <QGuiApplication>
+#include <QQuickView>
+#include <QQmlContext>
+#include <QQmlEngine>
+
+#include "totp.h"
+#include "untisnetwork.h"
+
+Q_DECL_EXPORT int main(int argc, char *argv[])
+{
+    QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
+
+    // Declared before the view: must outlive the QML engine.
+    UntisNetworkAccessManagerFactory networkFactory;
+
+    QScopedPointer<QQuickView> view(SailfishApp::createView());
+    view->engine()->setNetworkAccessManagerFactory(&networkFactory);
+    view->rootContext()->setContextProperty("totp", new Totp(app.data()));
+
+    view->setSource(SailfishApp::pathToMainQml());
+    view->showFullScreen();
+    return app->exec();
+}

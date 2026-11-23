@@ -1,0 +1,18 @@
+# qmake / sfdk build artifacts
+Makefile
+*.o
+moc_*.cpp
+qrc_*.cpp
+harbour-schoolplan
+RPMS/
+documentation.list
+_UL
+usr-share/
+*.qm
+
+# Qt Creator
+*.pro.user
+*.pro.user.*
+
+# Claude Code
+.claude/

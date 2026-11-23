@@ -1,0 +1,5 @@
+singleton AppState 1.0 AppState.qml
+WeekView 1.0 WeekView.qml
+ColorDialog 1.0 ColorDialog.qml
+ColorRow 1.0 ColorRow.qml
+SettingSwitch 1.0 SettingSwitch.qml

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-schoolplan
+Exec=harbour-schoolplan
+Name=School Plan
+Name[de]=Schulplan
+
+# added for SailJail
+X-Desktop-File-Install-Version=0.26
+
+[X-Sailjail]
+OrganizationName=org.schoolplan
+ApplicationName=harbour-schoolplan
+Permissions=Internet
