@@ -2,9 +2,30 @@
 
 An unofficial WebUntis client for **students** on Sailfish OS.
 
-Based on ideas from [harbour-webuntis](https://github.com/smatkovi/harbour-webuntis)
-(Sailfish, teacher oriented, QR secret) and the protocol and features of
-[BetterUntis](https://github.com/SapuSeven/BetterUntis) (Android, students).
+## Origin, credits and licence
+
+School Plan is released under the **GNU General Public License v3.0 or later**
+(see `LICENSE`).
+
+It is an independent implementation (QML/JavaScript/C++) and contains no source
+code copied from other projects. It builds on the work of two open source
+projects, which are gratefully acknowledged:
+
+* **[BetterUntis](https://github.com/SapuSeven/BetterUntis)** by SapuSeven,
+  licensed under GPL-3.0. Its open source showed how the WebUntis mobile
+  interface works (sign-in with `getAppSharedSecret`, TOTP-signed requests,
+  data formats), and the app follows its behaviour for lesson colours and
+  states, merging of lessons and the timetable settings. Because the logic is
+  that close, this project uses the same licence (GPL-3.0-or-later).
+  The demo mode uses BetterUntis' public test server.
+* **[harbour-webuntis](https://github.com/smatkovi/harbour-webuntis)** by
+  smatkovi (its package declares the MIT licence) for the idea of a native
+  Sailfish OS WebUntis client and the manual school address fallback. No code
+  was taken from it.
+
+If you reuse parts of School Plan, keep the GPL-3.0-or-later terms and these
+credits. WebUntis and Untis are trademarks of Untis GmbH; this app is
+unofficial and not affiliated with them.
 
 ## Sign in without a QR code
 
@@ -48,13 +69,13 @@ data (absences, lesson topics).
 Needs the Sailfish SDK (`sfdk`), target `SailfishOS-5.0.0.62-aarch64`:
 
 ```
-/c/SailfishOS/bin/sfdk build            # -> RPMS/harbour-schoolplan-0.1-3.aarch64.rpm
+/c/SailfishOS/bin/sfdk build            # -> RPMS/harbour-schoolplan-0.1-4.aarch64.rpm
 /c/SailfishOS/bin/sfdk build-shell lupdate harbour-schoolplan.pro   # after changing qsTr() strings
 ```
 
 Both `rpm/harbour-schoolplan.spec` and `.sfdk/spec` must stay identical.
 
-Install on the phone: `devel-su pkcon install-local harbour-schoolplan-0.1-3.aarch64.rpm`
+Install on the phone: `devel-su pkcon install-local harbour-schoolplan-0.1-4.aarch64.rpm`
 
 ## Layout
 

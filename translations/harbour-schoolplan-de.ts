@@ -17,11 +17,15 @@
     </message>
     <message>
         <source>The protocol and many ideas follow BetterUntis (SapuSeven) and harbour-webuntis (smatkovi).</source>
-        <translation>Protokoll und viele Ideen folgen BetterUntis (SapuSeven) und harbour-webuntis (smatkovi).</translation>
+        <translation type="vanished">Protokoll und viele Ideen folgen BetterUntis (SapuSeven) und harbour-webuntis (smatkovi).</translation>
     </message>
     <message>
         <source>The demo mode uses the public test server of BetterUntis; it shows random lessons.</source>
         <translation>Der Demo-Modus nutzt den öffentlichen Testserver von BetterUntis; er zeigt zufällige Stunden.</translation>
+    </message>
+    <message>
+        <source>Free software under the GPL-3.0-or-later. Based on the open source projects BetterUntis (SapuSeven, GPL-3.0) and harbour-webuntis (smatkovi, MIT). No code was copied.</source>
+        <translation>Freie Software unter der GPL-3.0-or-later. Basiert auf den Open-Source-Projekten BetterUntis (SapuSeven, GPL-3.0) und harbour-webuntis (smatkovi, MIT). Es wurde kein Code kopiert.</translation>
     </message>
 </context>
 <context>

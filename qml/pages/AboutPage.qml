@@ -37,7 +37,7 @@ Page {
                 wrapMode: Text.WordWrap
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.secondaryColor
-                text: qsTr("The protocol and many ideas follow BetterUntis (SapuSeven) and harbour-webuntis (smatkovi).")
+                text: qsTr("Free software under the GPL-3.0-or-later. Based on the open source projects BetterUntis (SapuSeven, GPL-3.0) and harbour-webuntis (smatkovi, MIT). No code was copied.")
             }
             Label {
                 x: Theme.horizontalPageMargin

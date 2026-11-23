@@ -16,11 +16,11 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The protocol and many ideas follow BetterUntis (SapuSeven) and harbour-webuntis (smatkovi).</source>
+        <source>The demo mode uses the public test server of BetterUntis; it shows random lessons.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The demo mode uses the public test server of BetterUntis; it shows random lessons.</source>
+        <source>Free software under the GPL-3.0-or-later. Based on the open source projects BetterUntis (SapuSeven, GPL-3.0) and harbour-webuntis (smatkovi, MIT). No code was copied.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
