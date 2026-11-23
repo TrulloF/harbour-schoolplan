@@ -5,6 +5,10 @@ CONFIG += sailfishapp_i18n
 
 QT += network
 
+# Keep in sync with Version: in rpm/harbour-schoolplan.spec (and .sfdk/spec)
+SCHOOLPLAN_VERSION = 0.2
+DEFINES += APP_VERSION=\\\"$$SCHOOLPLAN_VERSION\\\"
+
 # REQUIRED: mapplauncherd finds main() via dlsym
 QMAKE_LFLAGS += -rdynamic
 

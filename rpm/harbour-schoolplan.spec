@@ -1,7 +1,7 @@
 Name:       harbour-schoolplan
 Summary:    School timetable for students (WebUntis)
-Version:    0.1
-Release:    4
+Version:    0.2
+Release:    1
 Group:      Qt/Qt
 License:    GPLv3+
 URL:        https://github.com/TrulloF/harbour-schoolplan

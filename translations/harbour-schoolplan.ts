@@ -8,10 +8,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>School Plan 0.1 – an unofficial WebUntis timetable for students.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Not affiliated with Untis GmbH. The app talks to the same mobile interface as the Untis Mobile app.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -21,6 +17,10 @@
     </message>
     <message>
         <source>Free software under the GPL-3.0-or-later. Based on the open source projects BetterUntis (SapuSeven, GPL-3.0) and harbour-webuntis (smatkovi, MIT). No code was copied.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>School Plan %1 – an unofficial WebUntis timetable for students.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

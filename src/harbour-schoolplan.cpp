@@ -21,6 +21,7 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     QScopedPointer<QQuickView> view(SailfishApp::createView());
     view->engine()->setNetworkAccessManagerFactory(&networkFactory);
     view->rootContext()->setContextProperty("totp", new Totp(app.data()));
+    view->rootContext()->setContextProperty("appVersion", QString(APP_VERSION));
 
     view->setSource(SailfishApp::pathToMainQml());
     view->showFullScreen();

@@ -21,7 +21,7 @@ Page {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 wrapMode: Text.WordWrap
-                text: qsTr("School Plan 0.1 – an unofficial WebUntis timetable for students.")
+                text: qsTr("School Plan %1 – an unofficial WebUntis timetable for students.").arg(appVersion)
             }
             Label {
                 x: Theme.horizontalPageMargin

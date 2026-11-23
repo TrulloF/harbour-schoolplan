@@ -8,16 +8,8 @@
         <translation>Info</translation>
     </message>
     <message>
-        <source>School Plan 0.1 – an unofficial WebUntis timetable for students.</source>
-        <translation>Schulplan 0.1 – ein inoffizieller WebUntis-Stundenplan für Schülerinnen und Schüler.</translation>
-    </message>
-    <message>
         <source>Not affiliated with Untis GmbH. The app talks to the same mobile interface as the Untis Mobile app.</source>
         <translation>Nicht mit der Untis GmbH verbunden. Die App nutzt dieselbe mobile Schnittstelle wie die Untis-Mobile-App.</translation>
-    </message>
-    <message>
-        <source>The protocol and many ideas follow BetterUntis (SapuSeven) and harbour-webuntis (smatkovi).</source>
-        <translation type="vanished">Protokoll und viele Ideen folgen BetterUntis (SapuSeven) und harbour-webuntis (smatkovi).</translation>
     </message>
     <message>
         <source>The demo mode uses the public test server of BetterUntis; it shows random lessons.</source>
@@ -26,6 +18,10 @@
     <message>
         <source>Free software under the GPL-3.0-or-later. Based on the open source projects BetterUntis (SapuSeven, GPL-3.0) and harbour-webuntis (smatkovi, MIT). No code was copied.</source>
         <translation>Freie Software unter der GPL-3.0-or-later. Basiert auf den Open-Source-Projekten BetterUntis (SapuSeven, GPL-3.0) und harbour-webuntis (smatkovi, MIT). Es wurde kein Code kopiert.</translation>
+    </message>
+    <message>
+        <source>School Plan %1 – an unofficial WebUntis timetable for students.</source>
+        <translation>Schulplan %1 – ein inoffizieller WebUntis-Stundenplan für Schülerinnen und Schüler.</translation>
     </message>
 </context>
 <context>

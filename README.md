@@ -69,13 +69,13 @@ data (absences, lesson topics).
 Needs the Sailfish SDK (`sfdk`), target `SailfishOS-5.0.0.62-aarch64`:
 
 ```
-/c/SailfishOS/bin/sfdk build            # -> RPMS/harbour-schoolplan-0.1-4.aarch64.rpm
+/c/SailfishOS/bin/sfdk build            # -> RPMS/harbour-schoolplan-0.2-1.aarch64.rpm
 /c/SailfishOS/bin/sfdk build-shell lupdate harbour-schoolplan.pro   # after changing qsTr() strings
 ```
 
 Both `rpm/harbour-schoolplan.spec` and `.sfdk/spec` must stay identical.
 
-Install on the phone: `devel-su pkcon install-local harbour-schoolplan-0.1-4.aarch64.rpm`
+Install on the phone: `devel-su pkcon install-local harbour-schoolplan-0.2-1.aarch64.rpm`
 
 ## Layout
 
@@ -119,5 +119,5 @@ to keep the real sandbox. qmake builds in the source tree, so delete
 aarch64 targets.
 
 Keep only one architecture in `RPMS/` before `sfdk deploy` (it installs every RPM it finds,
-and the wrong architecture makes the whole deploy fail). Raise `Release:` in both spec
-files for every package you hand out, so that it installs as an upgrade.
+and the wrong architecture makes the whole deploy fail). Raise `Release:` (or `Version:`, together with
+`SCHOOLPLAN_VERSION` in the `.pro`) in both spec files for every package you hand out, so that it installs as an upgrade.
