@@ -36,8 +36,9 @@ How it works (same as BetterUntis):
 1. The app calls `getAppSharedSecret(userName, password)` on the school's
    `jsonrpc_intern.do`. The server answers with the app's secret key, the
    same one the QR code of the Untis app contains.
-2. The app stores that key (not the password). Every later request carries
-   `auth = {user, otp, clientTime}` with `otp` = TOTP(key, clientTime).
+2. The app stores that key (not the password) in Sailfish Secrets. Every later
+   request carries `auth = {user, otp, clientTime}` with `otp` = TOTP(key,
+   clientTime).
 3. If step 1 is refused (typically schools that use Microsoft sign-in), the
    text in the password field is used as the key itself, so the QR secret
    still works as a fallback.
@@ -50,15 +51,23 @@ A **demo** button signs in anonymously on BetterUntis' public test server
 
 ## Features
 
+Version 0.5. Made for student accounts; tested with the demo student and with a
+real school's class account. A parent account would show the first child's
+timetable (not tested). The second-factor sign-in is implemented but has not
+been tried against a real school.
+
 | | |
 |---|---|
-| Timetable | whole week or 1-4 days (swipe left/right for the next/previous week or day, tap a day header for that day, menu: Day/Week view), offline cache, today marker, double lessons joined, parallel lessons side by side, tap for details |
-| Changes | cancelled / changed / exam lessons, substituted teachers and rooms ("instead of ..."), lesson, substitution and info texts |
-| Colours | **school colours (as sent by the server) by default**, switchable per lesson state; own colour for regular / exam / changed / cancelled lessons (with opacity) where they are off; past and future day background, time marker colour, one-tap reset |
-| Layout | lesson height, hour range (first/last lesson to show, optional renumbering as in BetterUntis), font sizes, corner radius, bold subjects, centred text, hide lesson numbers, hide cancelled lessons |
-| Groups, filter | many parallel lessons as one tappable block (from 5, adjustable); personal timetable: hide subjects and groups you do not attend |
-| Info centre | homework, exams, absences, messages of the day |
-| Cover | next lesson (from the saved week, no network) |
+| Sign-in | user name and password, no QR code; school search or pasted WebUntis address; second-factor code if the school asks for one; QR secret as fallback; demo mode |
+| Key storage | the access key is kept in Sailfish Secrets (encrypted, bound to the device lock), not in the app's database; keys saved by older versions move there on the first start |
+| Timetable | whole week or 1-4 days; swipe left/right for the next/previous week or day; tap a day header for that day; menu entry Day view / Week view; go to date; offline cache of the weeks you have seen; current-time marker; double lessons joined; tap a lesson for details |
+| Lesson states | cancelled (struck through), changed, exam; substituted teachers and rooms ("instead of ..."); lesson topic, substitution and info texts; homework and exam notes of a lesson |
+| Parallel lessons | lessons at the same time are shown side by side and widen into free space; from 5 at once (adjustable 3-10, or off) they become one "N lessons" block that opens a list |
+| Personal timetable | choose which subjects and groups appear (Settings > Visible subjects, "Hide all" / "Show all"), or hide a subject from its lesson page - useful for class accounts, which list every group |
+| Colours | the school's colours as sent by the server by default (per lesson state, with readable text); own colours with opacity for regular / exam / changed / cancelled lessons; past and future day background; time marker colour; one-tap reset |
+| Layout | lesson height; hour range (first and last lesson to show, optional renumbering from 1); font sizes; corner radius; bold subjects; centred text; hide lesson numbers and times; hide cancelled lessons; join double lessons |
+| Info centre | exams, messages of the day, homework, absences. Which of these have data depends on the school: if a school keeps homework or absences on another platform, those pages stay empty or say that the server does not offer them |
+| Cover | the next lesson, taken from the saved week (no network) |
 | Languages | English, German |
 
 Not (yet) ported from BetterUntis: notifications, auto-mute, widgets, other
