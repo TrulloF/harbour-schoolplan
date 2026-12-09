@@ -14,6 +14,9 @@ var defaults = {
     mergeLessons: true,             // join consecutive identical lessons (double lessons)
     hideTimestamps: false,
     hourScale: 1.0,                 // vertical zoom
+    hourFirst: 1,                   // first lesson number to show
+    hourLast: 0,                    // last lesson number to show, 0 = up to the end
+    resetHourNumbers: false,        // number the shown hours from 1
     boldName: true,
     centerInfo: false,
     nameFontScale: 1.0,

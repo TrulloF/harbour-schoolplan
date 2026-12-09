@@ -63,6 +63,34 @@ Page {
                 onValueChanged: if (Math.abs(value - AppState.get("hourScale")) > 0.001) AppState.set("hourScale", value)
             }
 
+            Slider {
+                width: parent.width
+                visible: AppState.maxHours > 1
+                label: qsTr("First hour shown")
+                minimumValue: 1
+                maximumValue: Math.max(2, AppState.maxHours)
+                stepSize: 1
+                value: AppState.get("hourFirst")
+                valueText: Math.round(value)
+                onValueChanged: if (Math.round(value) !== AppState.get("hourFirst")) AppState.setHourFirst(Math.round(value))
+            }
+            Slider {
+                width: parent.width
+                visible: AppState.maxHours > 1
+                label: qsTr("Last hour shown")
+                minimumValue: 1
+                maximumValue: Math.max(2, AppState.maxHours)
+                stepSize: 1
+                value: AppState.effectiveHourLast()
+                valueText: Math.round(value)
+                onValueChanged: if (Math.round(value) !== AppState.effectiveHourLast()) AppState.setHourLast(Math.round(value))
+            }
+            SettingSwitch {
+                key: "resetHourNumbers"
+                text: qsTr("Reset lesson numbering")
+                description: qsTr("Number the shown hours starting at 1")
+            }
+
             SettingSwitch {
                 key: "hideCancelled"
                 text: qsTr("Hide cancelled lessons")

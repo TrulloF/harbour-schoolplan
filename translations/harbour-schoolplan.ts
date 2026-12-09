@@ -526,6 +526,22 @@
         <source>Signing out</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>First hour shown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last hour shown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset lesson numbering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number the shown hours starting at 1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>TimetablePage</name>

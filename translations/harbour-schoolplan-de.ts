@@ -526,6 +526,22 @@
         <source>Signing out</source>
         <translation>Abmelden</translation>
     </message>
+    <message>
+        <source>First hour shown</source>
+        <translation>Erste angezeigte Stunde</translation>
+    </message>
+    <message>
+        <source>Last hour shown</source>
+        <translation>Letzte angezeigte Stunde</translation>
+    </message>
+    <message>
+        <source>Reset lesson numbering</source>
+        <translation>Stundennummern neu beginnen</translation>
+    </message>
+    <message>
+        <source>Number the shown hours starting at 1</source>
+        <translation>Die angezeigten Stunden ab 1 nummerieren</translation>
+    </message>
 </context>
 <context>
     <name>TimetablePage</name>

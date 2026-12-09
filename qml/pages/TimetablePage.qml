@@ -36,9 +36,10 @@ Page {
         var weeks = TT.weeksOf(dates)
         for (var i = 0; i < weeks.length; ++i)
             raw = raw.concat(rawByWeek[weeks[i]] || [])
-        var built = AppState.itemsOf(raw)
-        var range = TT.timeRange(AppState.timeGrid, dates, built)
-        units = TT.axisUnits(AppState.timeGrid, dates)
+        var win = TT.hourWindow(AppState.timeGrid, AppState.get("hourFirst"), AppState.get("hourLast"))
+        var built = TT.clipToWindow(AppState.itemsOf(raw), win)
+        var range = TT.timeRange(AppState.timeGrid, dates, built, win)
+        units = TT.axisUnits(AppState.timeGrid, dates, win, AppState.get("resetHourNumbers"))
         startMin = range.start
         endMin = range.end
         items = built

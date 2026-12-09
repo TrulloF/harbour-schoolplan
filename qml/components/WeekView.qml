@@ -59,6 +59,7 @@ Item {
     readonly property real boxPadding: Theme.pixelRatio * 2
 
     height: headerHeight + gridHeight
+    clip: true                          // lessons cut by the hour range stay inside
 
     function dayName(date) {
         return Qt.locale().dayName((TT.dowOf(date) + 1) % 7, Locale.ShortFormat)
@@ -165,6 +166,14 @@ Item {
 
     // --------------------------------------------------------------- lessons
 
+    // Own item so that lessons cut by the hour range are clipped at the grid
+    // edge and do not reach into the day header.
+    Item {
+        y: root.headerHeight
+        width: root.width
+        height: root.gridHeight
+        clip: true
+
     Repeater {
         model: root.items
         delegate: Rectangle {
@@ -180,7 +189,7 @@ Item {
 
             visible: dayIndex >= 0
             x: root.axisWidth + dayIndex * root.colWidth + (p.col / cols) * root.colWidth + pad
-            y: root.headerHeight + (p.start - root.startMin) * root.pxPerMin + pad
+            y: (p.start - root.startMin) * root.pxPerMin + pad
             width: root.colWidth / cols - 2 * pad
             height: (p.end - p.start) * root.pxPerMin - 2 * pad
             radius: AppState.get("cornerRadius") * Theme.pixelRatio
@@ -250,6 +259,8 @@ Item {
                 onClicked: if (!root.didSwipe) root.periodClicked(box.p)
             }
         }
+    }
+
     }
 
     // ---------------------------------------------------------- time marker

@@ -464,8 +464,51 @@ function processPeriods(rawPeriods, lookup, grid, opts) {
     return items
 }
 
+// The unit list with the most units: the hour numbers of the range setting
+// refer to it (as in BetterUntis).
+function longestUnits(grid) {
+    var best = []
+    for (var i = 0; i < grid.dows.length; ++i) {
+        var units = grid.byDow[grid.dows[i]] || []
+        if (units.length > best.length)
+            best = units
+    }
+    return best
+}
+
+// The "hour range" setting: first and last lesson number to show (1-based,
+// last = 0 means up to the end). Returns null when everything is shown,
+// otherwise {first, last, start, end} with start/end in minutes.
+function hourWindow(grid, first, last) {
+    var units = longestUnits(grid)
+    var n = units.length
+    if (n === 0)
+        return null
+    var f = Math.max(1, Math.min(first || 1, n))
+    var l = last > 0 ? Math.min(last, n) : n
+    if (l < f)
+        l = f
+    if (f <= 1 && l >= n)
+        return null
+    return {first: f, last: l, start: units[f - 1].start, end: units[l - 1].end}
+}
+
+// Lessons completely outside the shown hours are not displayed.
+function clipToWindow(items, win) {
+    if (!win)
+        return items
+    var out = []
+    for (var i = 0; i < items.length; ++i)
+        if (items[i].end > win.start && items[i].start < win.end)
+            out.push(items[i])
+    return out
+}
+
 // Hour range of the visible days: grid units, widened for lessons outside it
-function timeRange(grid, dates, items) {
+// (unless a hour window is set, which fixes it)
+function timeRange(grid, dates, items, win) {
+    if (win)
+        return {start: win.start, end: win.end}
     var lo = 24 * 60
     var hi = 0
     for (var i = 0; i < dates.length; ++i) {
@@ -488,14 +531,26 @@ function timeRange(grid, dates, items) {
     return {start: lo, end: hi}
 }
 
-// Units of the first visible school day, for the time axis
-function axisUnits(grid, dates) {
+// Units for the time axis: the visible day with the most units, limited to
+// the hour window; renumber from 1 when resetNumbers is set.
+function axisUnits(grid, dates, win, resetNumbers) {
+    var units = []
     for (var i = 0; i < dates.length; ++i) {
-        var units = grid.byDow[dowOf(dates[i])]
-        if (units && units.length > 0)
-            return units
+        var u = grid.byDow[dowOf(dates[i])]
+        if (u && u.length > units.length)
+            units = u
     }
-    return []
+    if (!win)
+        return units
+    var out = []
+    for (var k = win.first - 1; k < win.last && k < units.length; ++k) {
+        out.push({
+            label: resetNumbers ? String(k - win.first + 2) : units[k].label,
+            start: units[k].start,
+            end: units[k].end
+        })
+    }
+    return out
 }
 
 // The lesson that is running now or starts next today (for the cover).

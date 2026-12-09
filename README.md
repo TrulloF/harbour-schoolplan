@@ -55,7 +55,7 @@ A **demo** button signs in anonymously on BetterUntis' public test server
 | Timetable | whole week or 1-4 days (swipe left/right for the next/previous week or day, tap a day header for that day, menu: Day/Week view), offline cache, today marker, double lessons joined, parallel lessons side by side, tap for details |
 | Changes | cancelled / changed / exam lessons, substituted teachers and rooms ("instead of ..."), lesson, substitution and info texts |
 | Colours | **school colours (as sent by the server) by default**, switchable per lesson state; own colour for regular / exam / changed / cancelled lessons (with opacity) where they are off; past and future day background, time marker colour, one-tap reset |
-| Layout | lesson height, font sizes, corner radius, bold subjects, centred text, hide lesson numbers, hide cancelled lessons |
+| Layout | lesson height, hour range (first/last lesson to show, optional renumbering as in BetterUntis), font sizes, corner radius, bold subjects, centred text, hide lesson numbers, hide cancelled lessons |
 | Info centre | homework, exams, absences, messages of the day |
 | Cover | next lesson (from the saved week, no network) |
 | Languages | English, German |
@@ -69,6 +69,14 @@ data (absences, lesson topics).
 Newest first. The version is set once, in `Version:` of
 `rpm/harbour-schoolplan.spec`; `Release:` is raised for every package that is
 handed out so that it installs as an upgrade.
+
+### 0.3
+
+* **Added:** hour range setting like in the Android app: choose the first and
+  last lesson number to show (Settings > Timetable) and optionally renumber the
+  shown hours from 1. Lessons outside the range are not displayed, which also
+  explains why the Android app can show fewer lessons than this one when it
+  has a range or "hide cancelled lessons" set.
 
 ### 0.2
 
@@ -108,13 +116,13 @@ First version.
 Needs the Sailfish SDK (`sfdk`), target `SailfishOS-5.0.0.62-aarch64`:
 
 ```
-/c/SailfishOS/bin/sfdk build            # -> RPMS/harbour-schoolplan-0.2-1.aarch64.rpm
+/c/SailfishOS/bin/sfdk build            # -> RPMS/harbour-schoolplan-0.3-1.aarch64.rpm
 /c/SailfishOS/bin/sfdk build-shell lupdate harbour-schoolplan.pro   # after changing qsTr() strings
 ```
 
 Both `rpm/harbour-schoolplan.spec` and `.sfdk/spec` must stay identical.
 
-Install on the phone: `devel-su pkcon install-local harbour-schoolplan-0.2-1.aarch64.rpm`
+Install on the phone: `devel-su pkcon install-local harbour-schoolplan-0.3-1.aarch64.rpm`
 
 ## Layout
 

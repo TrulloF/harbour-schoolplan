@@ -118,6 +118,26 @@ QtObject {
             Db.deleteSetting(keys[i])
     }
 
+    // Number of lessons per day in the time grid (upper limit of the hour range)
+    readonly property int maxHours: TT.longestUnits(timeGrid).length
+
+    function effectiveHourLast() {
+        var l = get("hourLast")
+        return (l > 0 && l < maxHours) ? l : maxHours
+    }
+
+    function setHourFirst(v) {
+        set("hourFirst", v)
+        if (effectiveHourLast() < v)
+            set("hourLast", v >= maxHours ? 0 : v)
+    }
+
+    function setHourLast(v) {
+        set("hourLast", v >= maxHours ? 0 : v)
+        if (get("hourFirst") > v)
+            set("hourFirst", v)
+    }
+
     function isDefault(key) {
         return values[key] === undefined
     }
