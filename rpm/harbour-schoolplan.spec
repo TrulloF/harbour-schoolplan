@@ -1,6 +1,6 @@
 Name:       harbour-schoolplan
 Summary:    School timetable for students (WebUntis)
-Version:    0.4
+Version:    0.5
 Release:    1
 Group:      Qt/Qt
 License:    GPLv3+
@@ -9,6 +9,7 @@ URL:        https://github.com/TrulloF/harbour-schoolplan
 Requires:   sailfishsilica-qt5 >= 0.10.9
 
 BuildRequires:  desktop-file-utils
+BuildRequires:  pkgconfig(sailfishsecrets)
 
 %description
 School Plan shows the WebUntis timetable, homework, exams, absences and

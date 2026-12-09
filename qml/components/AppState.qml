@@ -33,10 +33,55 @@ QtObject {
         load()
     }
 
+    // The access key lives in Sailfish Secrets (encrypted, bound to the device
+    // lock), not in the SQLite file. The saved profile only says that it is
+    // there ("secretInStore"); the key itself is kept in memory.
+    readonly property string secretName: "access-key"
+
+    function secretsAvailable() {
+        return typeof secretStore !== "undefined"
+    }
+
+    function saveProfile(p) {
+        var copy = {}
+        for (var k in p)
+            copy[k] = p[k]
+        if (copy.secretInStore)
+            copy.secret = ""
+        Db.setJson("profile", copy)
+    }
+
+    // Puts the key into Sailfish Secrets; if that is not possible the app keeps
+    // working with the key in its own storage, as before.
+    function protectSecret(p) {
+        if (p.anonymous || !p.secret || p.secretInStore)
+            return
+        if (secretsAvailable() && secretStore.store(secretName, p.secret)) {
+            p.secretInStore = true
+            console.log("access key: stored in Sailfish Secrets")
+        } else
+            console.warn("Access key stays in the app storage: "
+                         + (secretsAvailable() ? secretStore.lastError() : "no secrets service"))
+    }
+
     function load() {
         values = Db.loadSettings()
         var p = Db.getJson("profile", null)
         if (p) {
+            if (p.secretInStore) {
+                p.secret = secretsAvailable() ? secretStore.load(secretName) : ""
+                console.log("access key: " + (p.secret === "" ? "MISSING in Sailfish Secrets" : "loaded from Sailfish Secrets"))
+                if (p.secret === "") {
+                    // The key is gone (e.g. secrets were reset): sign in again
+                    Db.remove("profile")
+                    return
+                }
+            } else if (p.secret && !p.anonymous) {
+                // Saved by an older version: move the key into Sailfish Secrets
+                protectSecret(p)
+                if (p.secretInStore)
+                    saveProfile(p)
+            }
             var master = Db.getJson("master", null)
             applyMaster(master)
             profile = p
@@ -50,15 +95,19 @@ QtObject {
     }
 
     function signIn(result) {
-        Db.setJson("profile", result.profile)
+        var p = result.profile
+        protectSecret(p)
+        saveProfile(p)
         Db.setJson("master", result.masterData)
         Db.removeLike("tt:%")
         applyMaster(result.masterData)
-        profile = result.profile
+        profile = p
         updateCover()
     }
 
     function signOut() {
+        if (secretsAvailable())
+            secretStore.remove(secretName)
         Db.remove("profile")
         Db.remove("master")
         Db.removeLike("tt:%")
@@ -81,7 +130,7 @@ QtObject {
         applyMaster(merged.master)
         var p = profile
         p.masterDataTimestamp = merged.master.timeStamp || p.masterDataTimestamp
-        Db.setJson("profile", p)
+        saveProfile(p)
         profile = p
     }
 

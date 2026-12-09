@@ -71,6 +71,16 @@ Newest first. The version is set once, in `Version:` of
 `rpm/harbour-schoolplan.spec`; `Release:` is raised for every package that is
 handed out so that it installs as an upgrade.
 
+### 0.5
+
+* **Changed:** the access key is stored in Sailfish Secrets instead of the
+  app's SQLite file. Existing installations move the key automatically on the
+  first start; signing out deletes it from the store. After the update
+  Sailfish asks once to allow the new "Secrets" permission; accept it, or the
+  key stays in the app's storage as before.
+* **Documented:** homework and absences depend on the school keeping that data
+  in WebUntis.
+
 ### 0.4
 
 * **Added:** many parallel lessons are shown as one group block. Where at
@@ -130,13 +140,13 @@ First version.
 Needs the Sailfish SDK (`sfdk`), target `SailfishOS-5.0.0.62-aarch64`:
 
 ```
-/c/SailfishOS/bin/sfdk build            # -> RPMS/harbour-schoolplan-0.4-1.aarch64.rpm
+/c/SailfishOS/bin/sfdk build            # -> RPMS/harbour-schoolplan-0.5-1.aarch64.rpm
 /c/SailfishOS/bin/sfdk build-shell lupdate harbour-schoolplan.pro   # after changing qsTr() strings
 ```
 
 Both `rpm/harbour-schoolplan.spec` and `.sfdk/spec` must stay identical.
 
-Install on the phone: `devel-su pkcon install-local harbour-schoolplan-0.4-1.aarch64.rpm`
+Install on the phone: `devel-su pkcon install-local harbour-schoolplan-0.5-1.aarch64.rpm`
 
 ## Layout
 
@@ -155,16 +165,22 @@ functions, template strings) and no inline QML components.
 
 ## Things worth knowing
 
-* The access key is kept in the app's private SQLite storage
-  (`~/.local/share/org.schoolplan/harbour-schoolplan/`). Moving it to
-  Sailfish Secrets would be a sensible hardening step.
+* The access key is kept in **Sailfish Secrets** (encrypted, bound to the
+  device lock; `SecretStore` in `src/`, permission `Secrets` in the desktop
+  file), not in the app's SQLite file. The saved profile only records that the
+  key is in the store. A key saved in plain text by an older version is moved
+  into Sailfish Secrets on the first start. If the secrets service is not
+  available the app falls back to its own storage. If the key is gone from the
+  store (for example after a secrets reset) the app asks you to sign in again.
 * Times from WebUntis look like `2026-11-23T07:45Z` but are **local school
   time**; the `Z` must be ignored. `Timetable.js` never converts time zones.
 * QML's `XMLHttpRequest` cannot set `User-Agent`; the C++ network manager
   does, because some servers (including the demo) reject script-like agents.
-* Homework and absence requests follow BetterUntis' schemas but could only be
-  checked against the demo server, which does not implement them. Their pages
-  show the server's error message if a school does not support them.
+* Homework and absence requests follow BetterUntis' schemas. They only work
+  for schools that keep this data in WebUntis; some schools use another
+  platform for it. There the pages show "Your school's server does not offer
+  this." or the server's own message. The demo server does not implement them
+  either.
 
 ## Testing on the emulator
 

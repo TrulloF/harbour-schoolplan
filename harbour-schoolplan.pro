@@ -11,14 +11,20 @@ SCHOOLPLAN_VERSION = $$system("grep -m1 '^Version:' $$_PRO_FILE_PWD_/rpm/harbour
 isEmpty(SCHOOLPLAN_VERSION): error("Could not read Version: from rpm/harbour-schoolplan.spec")
 DEFINES += APP_VERSION=\\\"$$SCHOOLPLAN_VERSION\\\"
 
+# Sailfish Secrets: plain LIBS/INCLUDEPATH (PKGCONFIG would disturb sailfishapp)
+LIBS += -lsailfishsecrets
+INCLUDEPATH += /usr/include/Sailfish
+
 # REQUIRED: mapplauncherd finds main() via dlsym
 QMAKE_LFLAGS += -rdynamic
 
 SOURCES += src/harbour-schoolplan.cpp \
     src/totp.cpp \
+    src/secretstore.cpp \
     src/untisnetwork.cpp
 
 HEADERS += src/totp.h \
+    src/secretstore.h \
     src/untisnetwork.h
 
 DISTFILES += qml/harbour-schoolplan.qml \
