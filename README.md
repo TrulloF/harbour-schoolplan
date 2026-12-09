@@ -146,7 +146,7 @@ First version.
 
 ## Build
 
-Needs the Sailfish SDK (`sfdk`), target `SailfishOS-5.0.0.62-aarch64`:
+Needs the Sailfish SDK (`sfdk`), target `SailfishOS-5.1.0.11-aarch64`:
 
 ```
 /c/SailfishOS/bin/sfdk build            # -> RPMS/harbour-schoolplan-0.5-1.aarch64.rpm
@@ -194,8 +194,8 @@ functions, template strings) and no inline QML components.
 ## Testing on the emulator
 
 ```
-sfdk -c target=SailfishOS-5.0.0.62-i486.default build
-sfdk -c target=SailfishOS-5.0.0.62-i486.default -c device="Sailfish OS Emulator 5.0.0.62" deploy --sdk
+sfdk -c target=SailfishOS-5.1.0.11-i486.default build
+sfdk -c target=SailfishOS-5.1.0.11-i486.default -c device="Sailfish OS Emulator 5.1.0.11" deploy --sdk
 ```
 
 QML warnings and `console.log` only reach stdout with `QT_LOGGING_TO_CONSOLE=1`;
