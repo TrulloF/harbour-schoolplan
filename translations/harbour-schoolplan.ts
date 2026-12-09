@@ -130,6 +130,21 @@
     </message>
 </context>
 <context>
+    <name>GroupPage</name>
+    <message>
+        <source>%1 lessons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>InfoCenterPage</name>
     <message>
         <source>Homework</source>
@@ -322,6 +337,10 @@
     </message>
     <message>
         <source>Open online lesson</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hide this subject</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -542,6 +561,65 @@
         <source>Number the shown hours starting at 1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Group parallel lessons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show many simultaneous lessons as one block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Group from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 lessons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Visible subjects</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 hidden</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hide subjects and groups you do not attend</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SubjectFilterPage</name>
+    <message>
+        <source>Hide all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Visible subjects</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch off the subjects and groups you do not attend. Pull down for &quot;Hide all&quot; and then switch on only yours.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No subjects yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the timetable once while online.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>TimetablePage</name>
@@ -591,6 +669,13 @@
     </message>
     <message>
         <source>Week view</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WeekView</name>
+    <message>
+        <source>%1 lessons</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

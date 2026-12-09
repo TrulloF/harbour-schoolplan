@@ -130,6 +130,21 @@
     </message>
 </context>
 <context>
+    <name>GroupPage</name>
+    <message>
+        <source>%1 lessons</source>
+        <translation>%1 Stunden</translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation>Entfällt</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Geändert</translation>
+    </message>
+</context>
+<context>
     <name>InfoCenterPage</name>
     <message>
         <source>Homework</source>
@@ -323,6 +338,10 @@
     <message>
         <source>Open online lesson</source>
         <translation>Online-Unterricht öffnen</translation>
+    </message>
+    <message>
+        <source>Hide this subject</source>
+        <translation>Dieses Fach ausblenden</translation>
     </message>
 </context>
 <context>
@@ -542,6 +561,65 @@
         <source>Number the shown hours starting at 1</source>
         <translation>Die angezeigten Stunden ab 1 nummerieren</translation>
     </message>
+    <message>
+        <source>Group parallel lessons</source>
+        <translation>Parallele Stunden gruppieren</translation>
+    </message>
+    <message>
+        <source>Show many simultaneous lessons as one block</source>
+        <translation>Viele gleichzeitige Stunden als einen Block zeigen</translation>
+    </message>
+    <message>
+        <source>Group from</source>
+        <translation>Gruppieren ab</translation>
+    </message>
+    <message>
+        <source>%1 lessons</source>
+        <translation>%1 Stunden</translation>
+    </message>
+    <message>
+        <source>Visible subjects</source>
+        <translation>Sichtbare Fächer</translation>
+    </message>
+    <message>
+        <source>%1 hidden</source>
+        <translation>%1 ausgeblendet</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>Hide subjects and groups you do not attend</source>
+        <translation>Fächer und Gruppen ausblenden, die du nicht besuchst</translation>
+    </message>
+</context>
+<context>
+    <name>SubjectFilterPage</name>
+    <message>
+        <source>Hide all</source>
+        <translation>Alle ausblenden</translation>
+    </message>
+    <message>
+        <source>Show all</source>
+        <translation>Alle einblenden</translation>
+    </message>
+    <message>
+        <source>Visible subjects</source>
+        <translation>Sichtbare Fächer</translation>
+    </message>
+    <message>
+        <source>Switch off the subjects and groups you do not attend. Pull down for &quot;Hide all&quot; and then switch on only yours.</source>
+        <translation>Fächer und Gruppen ausschalten, die du nicht besuchst. Nach unten ziehen für &quot;Alle ausblenden&quot; und dann nur deine einschalten.</translation>
+    </message>
+    <message>
+        <source>No subjects yet</source>
+        <translation>Noch keine Fächer</translation>
+    </message>
+    <message>
+        <source>Open the timetable once while online.</source>
+        <translation>Den Stundenplan einmal online öffnen.</translation>
+    </message>
 </context>
 <context>
     <name>TimetablePage</name>
@@ -592,6 +670,13 @@
     <message>
         <source>Week view</source>
         <translation>Wochenansicht</translation>
+    </message>
+</context>
+<context>
+    <name>WeekView</name>
+    <message>
+        <source>%1 lessons</source>
+        <translation>%1 Stunden</translation>
     </message>
 </context>
 </TS>

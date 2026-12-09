@@ -82,3 +82,13 @@ function saveSetting(name, value) {
 function deleteSetting(name) {
     remove("s:" + name)
 }
+
+function keysLike(pattern) {
+    var out = []
+    db().readTransaction(function (tx) {
+        var rs = tx.executeSql("SELECT key FROM kv WHERE key LIKE ? ORDER BY key", [pattern])
+        for (var i = 0; i < rs.rows.length; ++i)
+            out.push(rs.rows.item(i).key)
+    })
+    return out
+}

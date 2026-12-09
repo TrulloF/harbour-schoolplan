@@ -165,6 +165,17 @@ Page {
             }
 
             Button {
+                visible: page.period.subjects.length > 0 && page.period.subjects[0].id !== 0
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: qsTr("Hide this subject")
+                onClicked: {
+                    for (var i = 0; i < page.period.subjects.length; ++i)
+                        AppState.setSubjectHidden(page.period.subjects[i].id, true)
+                    pageStack.pop()
+                }
+            }
+
+            Button {
                 visible: page.period.onlineLink !== ""
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Open online lesson")

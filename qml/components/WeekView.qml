@@ -22,6 +22,7 @@ Item {
 
     signal periodClicked(var period)
     signal dayClicked(string date)
+    signal groupClicked(var group)
     signal swiped(int direction)        // +1 = next (finger moved left), -1 = previous
 
     // --- swipe detection, shared by every touch area of the grid ---
@@ -190,7 +191,7 @@ Item {
             visible: dayIndex >= 0
             x: root.axisWidth + dayIndex * root.colWidth + (p.col / cols) * root.colWidth + pad
             y: (p.start - root.startMin) * root.pxPerMin + pad
-            width: root.colWidth / cols - 2 * pad
+            width: (root.colWidth / cols) * (p.span > 0 ? p.span : 1) - 2 * pad
             height: (p.end - p.start) * root.pxPerMin - 2 * pad
             radius: AppState.get("cornerRadius") * Theme.pixelRatio
             color: colors.back
@@ -208,7 +209,7 @@ Item {
                 Label {
                     id: nameLabel
                     width: parent.width
-                    text: box.p.title
+                    text: box.p.isGroup ? qsTr("%1 lessons").arg(box.p.members.length) : box.p.title
                     color: box.colors.fore
                     font.pixelSize: Theme.fontSizeExtraSmall * box.nameScale
                     font.bold: AppState.get("boldName")
@@ -219,7 +220,7 @@ Item {
                 Label {
                     id: topLabel
                     width: parent.width
-                    text: root.infoText(box.p.teachers)
+                    text: box.p.isGroup ? root.escapeHtml(box.p.summary) : root.infoText(box.p.teachers)
                     textFormat: Text.StyledText
                     color: box.colors.fore
                     font.pixelSize: Theme.fontSizeTiny * box.infoScale
@@ -230,7 +231,7 @@ Item {
                 Label {
                     id: bottomLabel
                     width: parent.width
-                    text: root.infoText(box.p.rooms)
+                    text: box.p.isGroup ? "" : root.infoText(box.p.rooms)
                     textFormat: Text.StyledText
                     color: box.colors.fore
                     font.pixelSize: Theme.fontSizeTiny * box.infoScale
@@ -256,7 +257,14 @@ Item {
                 anchors.fill: parent
                 onPressed: root.swipeBegin(touch, mouse)
                 onPositionChanged: root.swipeUpdate(touch, mouse)
-                onClicked: if (!root.didSwipe) root.periodClicked(box.p)
+                onClicked: {
+                    if (root.didSwipe)
+                        return
+                    if (box.p.isGroup)
+                        root.groupClicked(box.p)
+                    else
+                        root.periodClicked(box.p)
+                }
             }
         }
     }

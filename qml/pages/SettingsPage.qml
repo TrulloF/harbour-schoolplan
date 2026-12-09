@@ -92,6 +92,28 @@ Page {
             }
 
             SettingSwitch {
+                key: "groupOverlaps"
+                text: qsTr("Group parallel lessons")
+                description: qsTr("Show many simultaneous lessons as one block")
+            }
+            Slider {
+                width: parent.width
+                visible: AppState.get("groupOverlaps")
+                label: qsTr("Group from")
+                minimumValue: 3
+                maximumValue: 10
+                stepSize: 1
+                value: AppState.get("groupThreshold")
+                valueText: qsTr("%1 lessons").arg(Math.round(value))
+                onValueChanged: if (Math.round(value) !== AppState.get("groupThreshold")) AppState.set("groupThreshold", Math.round(value))
+            }
+            ValueButton {
+                label: qsTr("Visible subjects")
+                value: AppState.hiddenSubjectIds().length > 0 ? qsTr("%1 hidden").arg(AppState.hiddenSubjectIds().length) : qsTr("All")
+                description: qsTr("Hide subjects and groups you do not attend")
+                onClicked: pageStack.push(Qt.resolvedUrl("SubjectFilterPage.qml"))
+            }
+            SettingSwitch {
                 key: "hideCancelled"
                 text: qsTr("Hide cancelled lessons")
             }

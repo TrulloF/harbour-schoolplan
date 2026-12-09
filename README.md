@@ -56,6 +56,7 @@ A **demo** button signs in anonymously on BetterUntis' public test server
 | Changes | cancelled / changed / exam lessons, substituted teachers and rooms ("instead of ..."), lesson, substitution and info texts |
 | Colours | **school colours (as sent by the server) by default**, switchable per lesson state; own colour for regular / exam / changed / cancelled lessons (with opacity) where they are off; past and future day background, time marker colour, one-tap reset |
 | Layout | lesson height, hour range (first/last lesson to show, optional renumbering as in BetterUntis), font sizes, corner radius, bold subjects, centred text, hide lesson numbers, hide cancelled lessons |
+| Groups, filter | many parallel lessons as one tappable block (from 5, adjustable); personal timetable: hide subjects and groups you do not attend |
 | Info centre | homework, exams, absences, messages of the day |
 | Cover | next lesson (from the saved week, no network) |
 | Languages | English, German |
@@ -69,6 +70,19 @@ data (absences, lesson topics).
 Newest first. The version is set once, in `Version:` of
 `rpm/harbour-schoolplan.spec`; `Release:` is raised for every package that is
 handed out so that it installs as an upgrade.
+
+### 0.4
+
+* **Added:** many parallel lessons are shown as one group block. Where at
+  least 5 lessons (adjustable, Settings > Timetable) happen at the same time,
+  such as the 14 clubs of a class account on one afternoon, the lessons inside
+  that stretch become a single "N lessons" block; tapping it lists them. The
+  Android app cannot draw this many side by side and leaves such a day empty
+  in portrait.
+* **Added:** personal timetable. Settings > Timetable > Visible subjects
+  chooses which subjects and groups appear (pull down for "Hide all" and
+  switch on only yours); a lesson's detail page has "Hide this subject".
+  Useful for class accounts, which list the lessons of every group.
 
 ### 0.3
 
@@ -116,13 +130,13 @@ First version.
 Needs the Sailfish SDK (`sfdk`), target `SailfishOS-5.0.0.62-aarch64`:
 
 ```
-/c/SailfishOS/bin/sfdk build            # -> RPMS/harbour-schoolplan-0.3-1.aarch64.rpm
+/c/SailfishOS/bin/sfdk build            # -> RPMS/harbour-schoolplan-0.4-1.aarch64.rpm
 /c/SailfishOS/bin/sfdk build-shell lupdate harbour-schoolplan.pro   # after changing qsTr() strings
 ```
 
 Both `rpm/harbour-schoolplan.spec` and `.sfdk/spec` must stay identical.
 
-Install on the phone: `devel-su pkcon install-local harbour-schoolplan-0.3-1.aarch64.rpm`
+Install on the phone: `devel-su pkcon install-local harbour-schoolplan-0.4-1.aarch64.rpm`
 
 ## Layout
 

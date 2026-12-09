@@ -155,6 +155,9 @@ QtObject {
 
     // Colours of a lesson box: {back, fore, strike}
     function lessonColors(item) {
+        if (item.isGroup)
+            return {back: Theme.rgba(Theme.highlightBackgroundColor, 0.35), fore: Theme.primaryColor,
+                    strike: false, kind: "Group"}
         var kind
         if (item.isExam)
             kind = "Exam"
@@ -184,6 +187,57 @@ QtObject {
         return {back: back, fore: fore, strike: item.isCancelled, kind: kind}
     }
 
+    // ------------------------------------------- personal timetable (subjects)
+
+    function hiddenSubjectIds() {
+        return get("hiddenSubjects") || []
+    }
+
+    function isSubjectHidden(id) {
+        return hiddenSubjectIds().indexOf(id) >= 0
+    }
+
+    function setSubjectHidden(id, hidden) {
+        var list = hiddenSubjectIds().slice()
+        var i = list.indexOf(id)
+        if (hidden && i < 0)
+            list.push(id)
+        else if (!hidden && i >= 0)
+            list.splice(i, 1)
+        set("hiddenSubjects", list)
+    }
+
+    function setHiddenSubjects(ids) {
+        set("hiddenSubjects", ids)
+    }
+
+    // Subjects that occur in the saved weeks: [{id, name, longName}], by name.
+    // Hidden subjects stay in the list so that they can be shown again.
+    function knownSubjects() {
+        var seen = {}
+        var keys = Db.keysLike("tt:" + profileKey() + ":%")
+        for (var k = 0; k < keys.length; ++k) {
+            var raw = Db.getJson(keys[k], [])
+            for (var i = 0; i < raw.length; ++i) {
+                var els = raw[i].elements || []
+                for (var j = 0; j < els.length; ++j)
+                    if (els[j].type === "SUBJECT" && els[j].id !== 0)
+                        seen[els[j].id] = true
+            }
+        }
+        var hidden = hiddenSubjectIds()
+        for (var h = 0; h < hidden.length; ++h)
+            seen[hidden[h]] = true
+        var out = []
+        for (var id in seen) {
+            var sub = lookup.SUBJECT[id]
+            out.push({id: parseInt(id, 10), name: sub ? (sub.name || sub.longName || "?") : "?",
+                      longName: sub ? (sub.longName || "") : ""})
+        }
+        out.sort(function (a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0 })
+        return out
+    }
+
     // ------------------------------------------------------------ helpers
 
     function profileKey() {
@@ -195,7 +249,7 @@ QtObject {
     }
 
     function itemsOf(rawPeriods) {
-        return TT.processPeriods(rawPeriods, lookup, timeGrid, {
+        return TT.processPeriods(TT.filterHidden(rawPeriods, hiddenSubjectIds()), lookup, timeGrid, {
             hideCancelled: get("hideCancelled"),
             merge: get("mergeLessons")
         })

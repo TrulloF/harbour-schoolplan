@@ -415,8 +415,27 @@ function layoutOverlaps(items) {
         var colEnds = []
         var clusterEnd = -1
         var flush = function () {
-            for (var c = 0; c < cluster.length; ++c)
-                cluster[c].cols = colEnds.length
+            var total = colEnds.length
+            for (var c = 0; c < cluster.length; ++c) {
+                var it = cluster[c]
+                it.cols = total
+                // span: use the free columns to the right while nothing else
+                // is in them at the same time
+                it.span = 1
+                for (var right = it.col + 1; right < total; ++right) {
+                    var blocked = false
+                    for (var o = 0; o < cluster.length; ++o) {
+                        var other = cluster[o]
+                        if (other.col === right && other.start < it.end && it.start < other.end) {
+                            blocked = true
+                            break
+                        }
+                    }
+                    if (blocked)
+                        break
+                    ++it.span
+                }
+            }
             cluster = []
             colEnds = []
             clusterEnd = -1
@@ -425,11 +444,19 @@ function layoutOverlaps(items) {
             var it = list[n]
             if (cluster.length > 0 && it.start >= clusterEnd)
                 flush()
+            // free column with the longest run of free columns after it, so that
+            // the lesson can later widen into them (first one on a tie)
             var col = -1
+            var bestRun = 0
             for (var k = 0; k < colEnds.length; ++k) {
-                if (colEnds[k] <= it.start) {
+                if (colEnds[k] > it.start)
+                    continue
+                var run = 1
+                while (k + run < colEnds.length && colEnds[k + run] <= it.start)
+                    ++run
+                if (run > bestRun) {
+                    bestRun = run
                     col = k
-                    break
                 }
             }
             if (col < 0) {
@@ -443,6 +470,118 @@ function layoutOverlaps(items) {
         }
         flush()
     }
+}
+
+// Personal timetable: drops lessons whose subjects are all in the hidden list
+// (class accounts list the lessons of every group).
+function filterHidden(rawPeriods, hiddenIds) {
+    if (!hiddenIds || hiddenIds.length === 0)
+        return rawPeriods
+    var hidden = {}
+    for (var i = 0; i < hiddenIds.length; ++i)
+        hidden[hiddenIds[i]] = true
+    var out = []
+    for (var k = 0; k < rawPeriods.length; ++k) {
+        var els = rawPeriods[k].elements || []
+        var subjects = 0
+        var shown = 0
+        for (var j = 0; j < els.length; ++j) {
+            if (els[j].type !== "SUBJECT" || els[j].id === 0)
+                continue
+            ++subjects
+            if (!hidden[els[j].id])
+                ++shown
+        }
+        if (subjects === 0 || shown > 0)
+            out.push(rawPeriods[k])
+    }
+    return out
+}
+
+// Many lessons at the same time (14 clubs after school, for example) cannot
+// be drawn side by side. Where at least `threshold` lessons overlap, the
+// lessons that lie completely inside that stretch are replaced by one group
+// block that lists them. Lessons reaching out of it stay as they are.
+function groupDense(items, threshold) {
+    if (!threshold || threshold < 2)
+        return items
+    var byDate = {}
+    var order = []
+    for (var i = 0; i < items.length; ++i) {
+        var d = items[i].date
+        if (!byDate[d]) {
+            byDate[d] = []
+            order.push(d)
+        }
+        byDate[d].push(items[i])
+    }
+    var out = []
+    var grouped = false
+    for (var n = 0; n < order.length; ++n) {
+        var list = byDate[order[n]]
+        var pts = []
+        for (var a = 0; a < list.length; ++a) {
+            pts.push({t: list[a].start, d: 1})
+            pts.push({t: list[a].end, d: -1})
+        }
+        pts.sort(function (x, y) { return x.t - y.t || x.d - y.d })     // ends before starts
+        var intervals = []
+        var count = 0
+        var open = -1
+        for (var q = 0; q < pts.length; ++q) {
+            count += pts[q].d
+            if (count >= threshold && open < 0) {
+                open = pts[q].t
+            } else if (count < threshold && open >= 0) {
+                if (intervals.length > 0 && intervals[intervals.length - 1][1] === open)
+                    intervals[intervals.length - 1][1] = pts[q].t       // touching: one stretch
+                else
+                    intervals.push([open, pts[q].t])
+                open = -1
+            }
+        }
+        var used = {}
+        var groups = []
+        for (var v = 0; v < intervals.length; ++v) {
+            var lo = intervals[v][0]
+            var hi = intervals[v][1]
+            var members = []
+            for (var m = 0; m < list.length; ++m)
+                if (!used[m] && list[m].start >= lo && list[m].end <= hi)
+                    members.push(m)
+            if (members.length < 2)
+                continue
+            var group = {
+                isGroup: true, id: "g:" + order[n] + ":" + lo, lessonId: 0,
+                date: order[n], dow: list[members[0]].dow, start: 24 * 60, end: 0, title: "",
+                subjects: [], teachers: [], rooms: [], classes: [], states: [],
+                isCancelled: false, isExam: false, isIrregularState: false, hasChange: false,
+                schoolBack: "", schoolFore: "", textLesson: "", textSubstitution: "", textInfo: "",
+                exam: null, homeWorks: [], onlineLink: "", signature: "group", members: []
+            }
+            var names = []
+            for (var w = 0; w < members.length; ++w) {
+                var it = list[members[w]]
+                used[members[w]] = true
+                group.members.push(it)
+                group.start = Math.min(group.start, it.start)
+                group.end = Math.max(group.end, it.end)
+                if (it.title && names.indexOf(it.title) < 0)
+                    names.push(it.title)
+            }
+            group.members.sort(function (x, y) { return x.start - y.start || (x.title < y.title ? -1 : 1) })
+            group.summary = names.slice(0, 4).join(", ") + (names.length > 4 ? ", …" : "")
+            groups.push(group)
+            grouped = true
+        }
+        for (var r = 0; r < list.length; ++r)
+            if (!used[r])
+                out.push(list[r])
+        out = out.concat(groups)
+    }
+    if (grouped)
+        layoutOverlaps(out)
+    return out
 }
 
 // opts: {hideCancelled, merge}

@@ -38,6 +38,8 @@ Page {
             raw = raw.concat(rawByWeek[weeks[i]] || [])
         var win = TT.hourWindow(AppState.timeGrid, AppState.get("hourFirst"), AppState.get("hourLast"))
         var built = TT.clipToWindow(AppState.itemsOf(raw), win)
+        if (AppState.get("groupOverlaps"))
+            built = TT.groupDense(built, AppState.get("groupThreshold"))
         var range = TT.timeRange(AppState.timeGrid, dates, built, win)
         units = TT.axisUnits(AppState.timeGrid, dates, win, AppState.get("resetHourNumbers"))
         startMin = range.start
@@ -246,6 +248,7 @@ Page {
                 endMin: page.endMin
                 onDayClicked: page.setMode(1, date)
                 onSwiped: page.shift(direction)
+                onGroupClicked: pageStack.push(Qt.resolvedUrl("GroupPage.qml"), {group: group})
                 onPeriodClicked: pageStack.push(Qt.resolvedUrl("PeriodPage.qml"), {period: period})
             }
         }
