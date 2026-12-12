@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="172" viewBox="0 0 172 172">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f80fb"/><stop offset="1" stop-color="#2a36a0"/></linearGradient></defs>
+<linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".34"/></linearGradient>
+<path d="M0,0 H86 A86,86 0 0 1 172,86 V172 A0,0 0 0 1 172,172 H0 A0,0 0 0 1 0,172 V0 A0,0 0 0 1 0,0 Z" fill="url(#g)"/>
+<path d="M20,20 H86 A66,66 0 0 1 152,86 V152 A0,0 0 0 1 152,152 H20 A0,0 0 0 1 20,152 V20 A0,0 0 0 1 20,20 Z" fill="url(#h)"/>
+<g transform="translate(86 86) scale(0.78) translate(-86 -86)">
+<rect x="34" y="40" width="28" height="30" rx="6" fill="#fff"/>
+<rect x="34" y="78" width="28" height="56" rx="6" fill="#ffd166"/>
+<rect x="72" y="40" width="28" height="22" rx="6" fill="#ffd166"/>
+<rect x="72" y="70" width="28" height="64" rx="6" fill="#fff"/>
+<rect x="110" y="40" width="28" height="60" rx="6" fill="#fff"/>
+<rect x="110" y="108" width="28" height="26" rx="6" fill="#f0476e"/></g>
+</svg>
