@@ -80,6 +80,12 @@ Newest first. The version is set once, in `Version:` of
 `rpm/harbour-schoolplan.spec`; `Release:` is raised for every package that is
 handed out so that it installs as an upgrade.
 
+### 0.5.2
+
+* **Changed:** the access key is never kept in plain text; if Sailfish Secrets
+  cannot hand it out, the account stays and the app tries again.
+* **Fixed:** requests to a server that does not answer end after 30 seconds.
+
 ### 0.5
 
 * **Changed:** the access key is stored in Sailfish Secrets instead of the
@@ -179,8 +185,9 @@ functions, template strings) and no inline QML components.
   file), not in the app's SQLite file. The saved profile only records that the
   key is in the store. A key saved in plain text by an older version is moved
   into Sailfish Secrets on the first start. If the secrets service is not
-  available the app falls back to its own storage. If the key is gone from the
-  store (for example after a secrets reset) the app asks you to sign in again.
+  available, a new sign-in is refused (never plain text). If the key cannot be
+  read, the account stays, the saved timetable is shown and every reload tries
+  again; after a secrets reset, sign out in the settings and sign in again.
 * Times from WebUntis look like `2026-11-23T07:45Z` but are **local school
   time**; the `Z` must be ignored. `Timetable.js` never converts time zones.
 * QML's `XMLHttpRequest` cannot set `User-Agent`; the C++ network manager

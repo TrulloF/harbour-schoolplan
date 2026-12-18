@@ -23,6 +23,17 @@ var otpProvider = function (secret, timeMs) {
     return 0
 }
 
+// Set from QML: reads the access key again if it could not be read before;
+// returns "" if it still cannot.
+var keyProvider = function (profile) {
+    return ""
+}
+
+// Set from QML: function (ms, fn) -> timer object. QML's XMLHttpRequest knows
+// no timeout, so a server that never answers would keep the app waiting.
+var after = null
+var TIMEOUT = 30000
+
 var ERR_TOO_MANY_RESULTS = -6003
 var ERR_METHOD_NOT_FOUND = -32601
 var ERR_INVALID_SCHOOL = -8500
@@ -45,12 +56,19 @@ function fmtDate(d) {
 // ---------------------------------------------------------------- transport
 
 function rpc(url, method, params, callback) {
+    if (params.auth && params.auth.otp === null) {
+        callback({code: "nokey", message: ""})
+        return
+    }
     var finished = false
+    var timer = null
     var xhr = new XMLHttpRequest()
     xhr.onreadystatechange = function () {
         if (xhr.readyState !== XMLHttpRequest.DONE || finished)
             return
         finished = true
+        if (timer)
+            timer.destroy()
 
         if (xhr.status === 0) {
             callback({code: "network", message: ""})
@@ -71,6 +89,14 @@ function rpc(url, method, params, callback) {
             callback({code: "parse", message: "HTTP " + xhr.status})
         }
     }
+    if (after)
+        timer = after(TIMEOUT, function () {
+            if (finished)
+                return
+            finished = true
+            xhr.abort()
+            callback({code: "network", message: ""})
+        })
     xhr.open("POST", url)
     xhr.setRequestHeader("Content-Type", "application/json")
     xhr.send(JSON.stringify({
@@ -89,6 +115,10 @@ function auth(profile) {
     var now = Date.now()
     if (profile.anonymous || !profile.user)
         return {user: "#anonymous#", otp: 0, clientTime: now}
+    if (!profile.secret)
+        profile.secret = keyProvider(profile)
+    if (!profile.secret)                // see rpc(): nothing is sent
+        return {user: profile.user, otp: null, clientTime: now}
     return {user: profile.user, otp: otpProvider(profile.secret, now), clientTime: now}
 }
 

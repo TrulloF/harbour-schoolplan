@@ -90,6 +90,10 @@
         <source>Error %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>The access key could not be read from Sailfish Secrets (%1). Reload to try again; if that does not help, sign out in the settings and sign in again.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ColorDialog</name>
@@ -270,6 +274,10 @@
     </message>
     <message>
         <source>Try the demo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The access key could not be stored encrypted (Sailfish Secrets: %1).</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

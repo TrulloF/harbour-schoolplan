@@ -22,7 +22,11 @@ Page {
             error = AppState.errorText(err)
             return
         }
-        AppState.signIn(result)
+        var problem = AppState.signIn(result)
+        if (problem) {
+            error = qsTr("The access key could not be stored encrypted (Sailfish Secrets: %1).").arg(problem)
+            return
+        }
         pageStack.replaceAbove(null, Qt.resolvedUrl("TimetablePage.qml"))
     }
 

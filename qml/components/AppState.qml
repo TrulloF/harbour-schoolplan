@@ -30,7 +30,22 @@ QtObject {
         Untis.otpProvider = function (secret, timeMs) {
             return totp.code(secret, timeMs)
         }
+        Untis.keyProvider = function (p) {
+            return p.secretInStore && secretsAvailable() ? secretStore.load(secretName) : ""
+        }
+        Untis.after = function (ms, fn) {
+            return delayComponent.createObject(state, { interval: ms, action: fn })
+        }
         load()
+    }
+
+    // Runs `action` once after `interval`; used for request timeouts.
+    property Component delayComponent: Component {
+        Timer {
+            property var action: null
+            running: true
+            onTriggered: { var a = action; destroy(); a() }
+        }
     }
 
     // The access key lives in Sailfish Secrets (encrypted, bound to the device
@@ -51,17 +66,17 @@ QtObject {
         Db.setJson("profile", copy)
     }
 
-    // Puts the key into Sailfish Secrets; if that is not possible the app keeps
-    // working with the key in its own storage, as before.
+    // Puts the key into Sailfish Secrets. Returns "" or what went wrong; a new
+    // sign-in is then not saved (never in plain text).
     function protectSecret(p) {
         if (p.anonymous || !p.secret || p.secretInStore)
-            return
+            return ""
         if (secretsAvailable() && secretStore.store(secretName, p.secret)) {
             p.secretInStore = true
             console.log("access key: stored in Sailfish Secrets")
-        } else
-            console.warn("Access key stays in the app storage: "
-                         + (secretsAvailable() ? secretStore.lastError() : "no secrets service"))
+            return ""
+        }
+        return (secretsAvailable() ? secretStore.lastError() : "no secrets service") || "?"
     }
 
     function load() {
@@ -70,12 +85,10 @@ QtObject {
         if (p) {
             if (p.secretInStore) {
                 p.secret = secretsAvailable() ? secretStore.load(secretName) : ""
-                console.log("access key: " + (p.secret === "" ? "MISSING in Sailfish Secrets" : "loaded from Sailfish Secrets"))
-                if (p.secret === "") {
-                    // The key is gone (e.g. secrets were reset): sign in again
-                    Db.remove("profile")
-                    return
-                }
+                // Not readable: perhaps only for the moment. The account stays,
+                // the saved timetable is shown, and every request tries to read
+                // the key again (Untis.keyProvider).
+                console.log("access key: " + (p.secret === "" ? "NOT READABLE in Sailfish Secrets" : "loaded from Sailfish Secrets"))
             } else if (p.secret && !p.anonymous) {
                 // Saved by an older version: move the key into Sailfish Secrets
                 protectSecret(p)
@@ -94,15 +107,19 @@ QtObject {
         timeGrid = TT.buildTimeGrid(master)
     }
 
+    // Returns "" or why the account could not be saved
     function signIn(result) {
         var p = result.profile
-        protectSecret(p)
+        var problem = protectSecret(p)
+        if (problem)
+            return problem
         saveProfile(p)
         Db.setJson("master", result.masterData)
         Db.removeLike("tt:%")
         applyMaster(result.masterData)
         profile = p
         updateCover()
+        return ""
     }
 
     function signOut() {
@@ -334,6 +351,9 @@ QtObject {
     function errorText(err) {
         if (!err)
             return ""
+        if (err.code === "nokey")
+            return qsTr("The access key could not be read from Sailfish Secrets (%1). Reload to try again; if that does not help, sign out in the settings and sign in again.")
+                    .arg((secretsAvailable() ? secretStore.lastError() : "") || "?")
         switch (err.code) {
         case "network":
             return qsTr("No connection to the server.")
