@@ -51,7 +51,7 @@ A **demo** button signs in anonymously on BetterUntis' public test server
 
 ## Features
 
-Version 0.5. Made for student accounts; tested with the demo student and with a
+Made for student accounts; tested with the demo student and with a
 real school's class account. A parent account would show the first child's
 timetable (not tested). The second-factor sign-in is implemented but has not
 been tried against a real school.
@@ -77,14 +77,31 @@ data (absences, lesson topics).
 ## Release notes
 
 Newest first. The version is set once, in `Version:` of
-`rpm/harbour-schoolplan.spec`; `Release:` is raised for every package that is
-handed out so that it installs as an upgrade.
+`rpm/harbour-schoolplan.spec`, and raised for every package that is handed
+out, so that it installs as an upgrade.
+
+### 0.5.6
+
+* **Fixed:** the week arrows in the header work while a week has no lessons.
+
+### 0.5.4, 0.5.5
+
+* **Added:** tapping the title opens a date picker; "Go to date" and "Today"
+  share one menu entry.
+* **Changed:** About page in the common layout, opened from "About School
+  Plan" in the settings menu.
+* **Changed:** settings and data folders use the organization name
+  `io.github.trullof`; the package moves the old folders once.
 
 ### 0.5.2
 
 * **Changed:** the access key is never kept in plain text; if Sailfish Secrets
   cannot hand it out, the account stays and the app tries again.
 * **Fixed:** requests to a server that does not answer end after 30 seconds.
+
+### 0.5.1
+
+* **Changed:** new app icon in Sailfish style.
 
 ### 0.5
 
@@ -155,13 +172,11 @@ First version.
 Needs the Sailfish SDK (`sfdk`), target `SailfishOS-5.1.0.11-aarch64`:
 
 ```
-/c/SailfishOS/bin/sfdk build            # -> RPMS/harbour-schoolplan-0.5-1.aarch64.rpm
-/c/SailfishOS/bin/sfdk build-shell lupdate harbour-schoolplan.pro   # after changing qsTr() strings
+sfdk build            # -> RPMS/harbour-schoolplan-<version>-1.aarch64.rpm
+sfdk build-shell lupdate harbour-schoolplan.pro   # after changing qsTr() strings
 ```
 
-Both `rpm/harbour-schoolplan.spec` and `.sfdk/spec` must stay identical.
-
-Install on the phone: `devel-su pkcon install-local harbour-schoolplan-0.5-1.aarch64.rpm`
+Install on the phone: `devel-su pkcon install-local harbour-schoolplan-<version>-1.aarch64.rpm`
 
 ## Layout
 
@@ -212,4 +227,4 @@ to keep the real sandbox. qmake builds in the source tree, so delete
 aarch64 targets.
 
 Keep only one architecture in `RPMS/` before `sfdk deploy` (it installs every RPM it finds,
-and the wrong architecture makes the whole deploy fail). Raise `Release:` (or `Version:`) in the spec for every package you hand out, so that it installs as an upgrade.
+and the wrong architecture makes the whole deploy fail). Raise `Version:` in the spec for every package you hand out, so that it installs as an upgrade.
