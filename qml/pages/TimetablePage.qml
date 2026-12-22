@@ -162,7 +162,7 @@ Page {
     SilicaFlickable {
         id: flick
         anchors.fill: parent
-        contentHeight: column.height
+        contentHeight: header.height + column.height
 
         PullDownMenu {
             MenuItem {
@@ -200,47 +200,53 @@ Page {
             }
         }
 
+        // Kept out of the column and above the ViewPlaceholder: while "No lessons"
+        // shows, the placeholder's pulley hint is a touch area over the whole page,
+        // which took the taps on the arrows and only peeked the pull-down menu.
+        Item {
+            id: header
+            z: 1
+            width: parent.width
+            height: pageHeader.height
+
+            BackgroundItem {
+                anchors {
+                    left: next.right
+                    right: parent.right
+                }
+                height: parent.height
+                onClicked: page.pickDate()
+            }
+            PageHeader {
+                id: pageHeader
+                title: page.headerTitle()
+                description: page.busy ? qsTr("Updating…") : page.headerDescription()
+            }
+            IconButton {
+                id: previous
+                anchors {
+                    left: parent.left
+                    leftMargin: Theme.horizontalPageMargin - Theme.paddingMedium
+                    verticalCenter: parent.verticalCenter
+                }
+                icon.source: "image://theme/icon-m-left"
+                onClicked: page.shift(-1)
+            }
+            IconButton {
+                id: next
+                anchors {
+                    left: previous.right
+                    verticalCenter: parent.verticalCenter
+                }
+                icon.source: "image://theme/icon-m-right"
+                onClicked: page.shift(1)
+            }
+        }
+
         Column {
             id: column
+            y: header.height
             width: parent.width
-
-            Item {
-                width: parent.width
-                height: pageHeader.height
-
-                BackgroundItem {
-                    anchors {
-                        left: next.right
-                        right: parent.right
-                    }
-                    height: parent.height
-                    onClicked: page.pickDate()
-                }
-                PageHeader {
-                    id: pageHeader
-                    title: page.headerTitle()
-                    description: page.busy ? qsTr("Updating…") : page.headerDescription()
-                }
-                IconButton {
-                    id: previous
-                    anchors {
-                        left: parent.left
-                        leftMargin: Theme.horizontalPageMargin - Theme.paddingMedium
-                        verticalCenter: parent.verticalCenter
-                    }
-                    icon.source: "image://theme/icon-m-left"
-                    onClicked: page.shift(-1)
-                }
-                IconButton {
-                    id: next
-                    anchors {
-                        left: previous.right
-                        verticalCenter: parent.verticalCenter
-                    }
-                    icon.source: "image://theme/icon-m-right"
-                    onClicked: page.shift(1)
-                }
-            }
 
             Label {
                 x: Theme.horizontalPageMargin
