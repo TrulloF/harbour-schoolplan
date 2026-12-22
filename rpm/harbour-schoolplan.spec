@@ -1,6 +1,6 @@
 Name:       harbour-schoolplan
 Summary:    School timetable for students (WebUntis)
-Version:    0.5.2
+Version:    0.5.5
 Release:    1
 Group:      Qt/Qt
 License:    GPLv3+
@@ -57,6 +57,26 @@ for size in 86x86 108x108 128x128 172x172; do
     mkdir -p %{buildroot}%{_datadir}/icons/hicolor/${size}/apps
     install -m 644 -p %{src_root}/icons/${size}/%{name}.png \
         %{buildroot}%{_datadir}/icons/hicolor/${size}/apps/
+done
+
+%post
+# One-time move of the app's folders from org.schoolplan/harbour-schoolplan to io.github.trullof/harbour-schoolplan
+# (our common layout, github/CLAUDE.md "Folders"): the sandbox only shows the
+# app its own folders, so the app cannot reach the old ones itself.
+for home in /home/*; do
+    for base in .local/share .config .cache; do
+        old="$home/$base/org.schoolplan/harbour-schoolplan"
+        new="$home/$base/io.github.trullof/harbour-schoolplan"
+        if [ -d "$old" ] && [ ! -e "$new" ]; then
+            if [ ! -d "${new%/*}" ]; then
+                mkdir -p "${new%/*}"
+                chown "$(stat -c %u:%g "$home/$base")" "${new%/*}" || :
+                chmod 700 "${new%/*}" || :
+            fi
+            mv "$old" "$new" || :
+            rmdir "${old%/*}" 2>/dev/null || :
+        fi
+    done
 done
 
 %files

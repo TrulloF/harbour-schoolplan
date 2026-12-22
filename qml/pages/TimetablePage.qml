@@ -108,6 +108,13 @@ Page {
         return Qt.formatDate(TT.parseDate(dates[0]), "ddd d.M.")
     }
 
+    function pickDate() {
+        var dialog = pageStack.push("Sailfish.Silica.DatePickerDialog", {
+            date: TT.parseDate(page.dates.length > 0 ? page.dates[0] : TT.today())
+        })
+        dialog.accepted.connect(function () { page.goTo(TT.fmtDate(dialog.date)) })
+    }
+
     function headerDescription() {
         if (dates.length === 0)
             return ""
@@ -173,17 +180,15 @@ Page {
                     page.setMode(page.viewDays === 0 ? 1 : 0, date)
                 }
             }
+            // one of the two; the title opens the date picker at any time
             MenuItem {
                 text: qsTr("Go to date")
-                onClicked: {
-                    var dialog = pageStack.push("Sailfish.Silica.DatePickerDialog", {
-                        date: TT.parseDate(page.dates.length > 0 ? page.dates[0] : TT.today())
-                    })
-                    dialog.accepted.connect(function () { page.goTo(TT.fmtDate(dialog.date)) })
-                }
+                visible: page.dates.indexOf(TT.today()) >= 0
+                onClicked: page.pickDate()
             }
             MenuItem {
                 text: qsTr("Today")
+                visible: page.dates.indexOf(TT.today()) < 0
                 onClicked: page.goTo(TT.today())
             }
         }
@@ -203,6 +208,14 @@ Page {
                 width: parent.width
                 height: pageHeader.height
 
+                BackgroundItem {
+                    anchors {
+                        left: next.right
+                        right: parent.right
+                    }
+                    height: parent.height
+                    onClicked: page.pickDate()
+                }
                 PageHeader {
                     id: pageHeader
                     title: page.headerTitle()
@@ -219,6 +232,7 @@ Page {
                     onClicked: page.shift(-1)
                 }
                 IconButton {
+                    id: next
                     anchors {
                         left: previous.right
                         verticalCenter: parent.verticalCenter
@@ -233,7 +247,7 @@ Page {
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 visible: page.error !== ""
                 wrapMode: Text.WordWrap
-                color: "#ff6b6b"
+                color: Theme.errorColor
                 font.pixelSize: Theme.fontSizeSmall
                 text: page.error + (page.items.length > 0 ? " " + qsTr("Showing saved data.") : "")
             }

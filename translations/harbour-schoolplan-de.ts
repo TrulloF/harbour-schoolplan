@@ -4,10 +4,6 @@
 <context>
     <name>AboutPage</name>
     <message>
-        <source>About</source>
-        <translation>Info</translation>
-    </message>
-    <message>
         <source>Not affiliated with Untis GmbH. The app talks to the same mobile interface as the Untis Mobile app.</source>
         <translation>Nicht mit der Untis GmbH verbunden. Die App nutzt dieselbe mobile Schnittstelle wie die Untis-Mobile-App.</translation>
     </message>
@@ -20,8 +16,16 @@
         <translation>Freie Software unter der GPL-3.0-or-later. Basiert auf den Open-Source-Projekten BetterUntis (SapuSeven, GPL-3.0) und harbour-webuntis (smatkovi, MIT). Es wurde kein Code kopiert.</translation>
     </message>
     <message>
-        <source>School Plan %1 – an unofficial WebUntis timetable for students.</source>
-        <translation>Schulplan %1 – ein inoffizieller WebUntis-Stundenplan für Schülerinnen und Schüler.</translation>
+        <source>About School Plan</source>
+        <translation>Über Schulplan</translation>
+    </message>
+    <message>
+        <source>School Plan</source>
+        <translation>Schulplan</translation>
+    </message>
+    <message>
+        <source>An unofficial WebUntis timetable for students.</source>
+        <translation>Ein inoffizieller WebUntis-Stundenplan für Schülerinnen und Schüler.</translation>
     </message>
 </context>
 <context>
@@ -390,10 +394,6 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <source>About</source>
-        <translation>Info</translation>
-    </message>
-    <message>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
@@ -600,6 +600,10 @@
     <message>
         <source>Hide subjects and groups you do not attend</source>
         <translation>Fächer und Gruppen ausblenden, die du nicht besuchst</translation>
+    </message>
+    <message>
+        <source>About School Plan</source>
+        <translation>Über Schulplan</translation>
     </message>
 </context>
 <context>

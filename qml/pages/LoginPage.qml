@@ -119,7 +119,7 @@ Page {
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 visible: page.error !== ""
                 wrapMode: Text.WordWrap
-                color: "#ff6b6b"
+                color: Theme.errorColor
                 text: page.error
             }
 

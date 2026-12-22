@@ -4,10 +4,6 @@
 <context>
     <name>AboutPage</name>
     <message>
-        <source>About</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Not affiliated with Untis GmbH. The app talks to the same mobile interface as the Untis Mobile app.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -20,7 +16,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>School Plan %1 – an unofficial WebUntis timetable for students.</source>
+        <source>About School Plan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>School Plan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An unofficial WebUntis timetable for students.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -390,10 +394,6 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <source>About</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -599,6 +599,10 @@
     </message>
     <message>
         <source>Hide subjects and groups you do not attend</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>About School Plan</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

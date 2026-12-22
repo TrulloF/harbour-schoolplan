@@ -15,6 +15,9 @@
 Q_DECL_EXPORT int main(int argc, char *argv[])
 {
     QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
+    // must match the [X-Sailjail] names of the desktop file (data directories)
+    app->setOrganizationName(QStringLiteral("io.github.trullof"));
+    app->setApplicationName(QStringLiteral("harbour-schoolplan"));
 
     // Declared before the view: must outlive the QML engine.
     UntisNetworkAccessManagerFactory networkFactory;

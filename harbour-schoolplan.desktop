@@ -10,6 +10,6 @@ Name[de]=Schulplan
 X-Desktop-File-Install-Version=0.26
 
 [X-Sailjail]
-OrganizationName=org.schoolplan
+OrganizationName=io.github.trullof
 ApplicationName=harbour-schoolplan
 Permissions=Internet;Secrets
