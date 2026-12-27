@@ -38,11 +38,15 @@ Dialog {
 
     function setFrom(argb) {
         var p = TT.parseColor(argb)
-        var c = Qt.rgba(p.r, p.g, p.b, p.a)
-        hueSlider.value = c.hslHue < 0 ? 0 : c.hslHue
-        satSlider.value = c.hslSaturation
-        lightSlider.value = c.hslLightness
+        setRgb(p)
         alphaSlider.value = p.a
+    }
+
+    function setRgb(p) {
+        var c = TT.toHsl(p.r, p.g, p.b)
+        hueSlider.value = c.h
+        satSlider.value = c.s
+        lightSlider.value = c.l
     }
 
     Component.onCompleted: setFrom(value)
@@ -131,11 +135,7 @@ Dialog {
                     if (!activeFocus)
                         return
                     if (/^#[0-9a-fA-F]{6}$/.test(text)) {
-                        var p = TT.parseColor(text)
-                        var c = Qt.rgba(p.r, p.g, p.b, 1)
-                        hueSlider.value = c.hslHue < 0 ? 0 : c.hslHue
-                        satSlider.value = c.hslSaturation
-                        lightSlider.value = c.hslLightness
+                        setRgb(TT.parseColor(text))
                     }
                 }
             }

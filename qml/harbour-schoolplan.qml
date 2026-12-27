@@ -12,6 +12,7 @@ ApplicationWindow {
 
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     allowedOrientations: defaultAllowedOrientations
+    _defaultPageOrientations: Orientation.All // pages are portrait only otherwise
 
     Component {
         id: timetablePage

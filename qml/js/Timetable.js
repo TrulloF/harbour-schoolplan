@@ -23,6 +23,21 @@ function parseColor(s) {
     }
 }
 
+// Channels 0..1 -> {h, s, l}, each 0..1; h is 0 for greys.
+// (The hsl... properties of a QML color need a newer Qt than Sailfish OS has.)
+function toHsl(r, g, b) {
+    var max = Math.max(r, g, b)
+    var min = Math.min(r, g, b)
+    var d = max - min
+    var l = (max + min) / 2
+    if (d === 0)
+        return {h: 0, s: 0, l: l}
+    var h = max === r ? (g - b) / d + (g < b ? 6 : 0)
+          : max === g ? (b - r) / d + 2
+                      : (r - g) / d + 4
+    return {h: h / 6, s: d / (1 - Math.abs(2 * l - 1)), l: l}
+}
+
 function luminance(s) {
     var c = parseColor(s)
     return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b

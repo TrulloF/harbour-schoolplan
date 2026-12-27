@@ -80,6 +80,13 @@ Newest first. The version is set once, in `Version:` of
 `rpm/harbour-schoolplan.spec`, and raised for every package that is handed
 out, so that it installs as an upgrade.
 
+### 0.5.8
+
+* **Added:** every page turns to landscape, not only the timetable, the lesson
+  and group pages and the settings.
+* **Fixed:** the colour picker opens with the current colour, and typing a
+  colour code works.
+
 ### 0.5.6
 
 * **Fixed:** the week arrows in the header work while a week has no lessons.
